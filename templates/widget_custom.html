@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Spotify Widget</title>
+    <link rel="stylesheet" href="/css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; background: transparent; overflow: hidden; }
+        .info { flex: 1; min-width: 0; }
+        .track-name, .artist-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .progress-container { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    </style>
+</head>
+<body>
+    {% if track.is_playing %}
+    <div class="widget">
+        {% if track.album_art %}
+        <img src="{{ track.album_art }}" class="album-art" alt="Album Art">
+        {% else %}
+        <div class="album-art-placeholder">🎵</div>
+        {% endif %}
+        <div class="info">
+            <div class="status">
+                <span class="status-dot"></span>
+                Playing
+            </div>
+            <div class="track-name">{{ track.name }}</div>
+            <div class="artist-name">{{ track.artist }}</div>
+            <div class="progress-container">
+                <span class="time">{{ (track.progress/60000)|int }}:{{ "%02d"|format((track.progress%60000)/1000|int) }}</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ (track.progress/track.duration*100)|round }}%"></div>
+                </div>
+                <span class="time">{{ (track.duration/60000)|int }}:{{ "%02d"|format((track.duration%60000)/1000|int) }}</span>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="widget">
+        <div class="album-art-placeholder">⏸️</div>
+        <div class="info">
+            <div class="status paused">
+                <span class="status-dot"></span>
+                Paused
+            </div>
+            <div class="track-name">No track playing</div>
+            <div class="artist-name">Open Spotify to play music</div>
+        </div>
+    </div>
+    {% endif %}
+    <script>setTimeout(() => location.reload(), 5000);</script>
+</body>
+</html>

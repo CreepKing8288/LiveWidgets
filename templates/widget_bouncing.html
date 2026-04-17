@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Spotify Widget - Bouncing DVD</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: transparent; 
+            overflow: hidden;
+        }
+        .container {
+            width: 400px;
+            height: 150px;
+            position: relative;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .dvd {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: transform 0.1s linear;
+            cursor: pointer;
+        }
+        .dvd-album-art {
+            width: 60px;
+            height: 60px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+        .dvd-info {
+            text-align: center;
+            padding: 4px;
+            background: rgba(0,0,0,0.8);
+            width: 100%;
+        }
+        .dvd-track {
+            color: #fff;
+            font-size: 10px;
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 70px;
+        }
+        .dvd-artist {
+            color: #aaa;
+            font-size: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 70px;
+        }
+        .color-1 { background: #ff0055; }
+        .color-2 { background: #00ff88; }
+        .color-3 { background: #00aaff; }
+        .color-4 { background: #ffff00; }
+        .color-5 { background: #ff8800; }
+        .color-6 { background: #ff00ff; }
+    </style>
+</head>
+<body>
+    {% if track.is_playing %}
+    <div class="container" id="container">
+        <div class="dvd color-1" id="dvd">
+            {% if track.album_art %}
+            <img src="{{ track.album_art }}" class="dvd-album-art" alt="Album Art">
+            {% else %}
+            <div style="font-size:30px;">🎵</div>
+            {% endif %}
+            <div class="dvd-info">
+                <div class="dvd-track">{{ track.name }}</div>
+                <div class="dvd-artist">{{ track.artist }}</div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="container" style="display:flex;align-items:center;justify-content:center;">
+        <div style="color:#666;font-size:30px;">⏸️</div>
+    </div>
+    {% endif %}
+    <script>
+        const colors = ['color-1', 'color-2', 'color-3', 'color-4', 'color-5', 'color-6'];
+        let colorIndex = 0;
+        
+        function changeColor() {
+            const dvd = document.getElementById('dvd');
+            if (dvd) {
+                dvd.classList.remove(colors[colorIndex]);
+                colorIndex = (colorIndex + 1) % colors.length;
+                dvd.classList.add(colors[colorIndex]);
+            }
+        }
+
+        const container = document.getElementById('container');
+        const dvd = document.getElementById('dvd');
+        
+        if (container && dvd) {
+            let x = 20, y = 20;
+            let vx = 2, vy = 1.5;
+            const maxX = 400 - 100;
+            const maxY = 150 - 100;
+            
+            function animate() {
+                x += vx;
+                y += vy;
+                
+                if (x <= 0 || x >= maxX) {
+                    vx = -vx;
+                    changeColor();
+                }
+                if (y <= 0 || y >= maxY) {
+                    vy = -vy;
+                    changeColor();
+                }
+                
+                dvd.style.left = x + 'px';
+                dvd.style.top = y + 'px';
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+    </script>
+    {% if track.is_playing %}<script>setTimeout(() => location.reload(), 5000);</script>{% endif %}
+</body>
+</html>

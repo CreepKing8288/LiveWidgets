@@ -1,0 +1,79 @@
+.widget {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 12px;
+    width: 400px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.album-art {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.track-name {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.artist-name {
+    color: #b3b3b3;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.status {
+    color: #1db954;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status.paused { color: #f39c12; }
+
+.progress-bar {
+    background: rgba(255,255,255,0.1);
+    height: 4px;
+    border-radius: 2px;
+    flex: 1;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #1db954, #1ed760);
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.time {
+    color: #b3b3b3;
+    font-size: 11px;
+    min-width: 40px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pulse 1.5s infinite;
+}
+
+.paused .status-dot { animation: none; }
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}

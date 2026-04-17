@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Spotify Widget - Compact</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: transparent; overflow: hidden; }
+        .widget {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 15px;
+            background: rgba(20, 20, 20, 0.9);
+            border-radius: 50px;
+            width: 300px;
+            border: 1px solid rgba(29, 185, 84, 0.3);
+        }
+        .album-art {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            animation: spin 10s linear infinite;
+        }
+        .album-art-placeholder {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #282828;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .playing .album-art { animation: spin 10s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .info { flex: 1; min-width: 0; }
+        .track-name {
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .artist-name {
+            color: #b3b3b3;
+            font-size: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .play-icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    {% if track.is_playing %}
+    <div class="widget playing">
+        {% if track.album_art %}
+        <img src="{{ track.album_art }}" class="album-art" alt="Album Art">
+        {% else %}
+        <div class="album-art-placeholder">🎵</div>
+        {% endif %}
+        <div class="info">
+            <div class="track-name">{{ track.name }}</div>
+            <div class="artist-name">{{ track.artist }}</div>
+        </div>
+        <span class="play-icon">▶️</span>
+    </div>
+    {% else %}
+    <div class="widget">
+        <div class="album-art-placeholder">⏸️</div>
+        <div class="info">
+            <div class="track-name" style="color: #b3b3b3;">Not playing</div>
+        </div>
+    </div>
+    {% endif %}
+    <script>setTimeout(() => location.reload(), 5000);</script>
+</body>
+</html>

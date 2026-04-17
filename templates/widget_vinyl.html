@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Spotify Widget - Vinyl</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: transparent; overflow: hidden; }
+        .widget {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+            border-radius: 16px;
+            width: 350px;
+            border: 2px solid #222;
+        }
+        .vinyl {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #111;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .vinyl.playing {
+            animation: spin 3s linear infinite;
+        }
+        .vinyl-center {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #1db954;
+            border: 2px solid #000;
+        }
+        .vinyl-grooves {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: repeating-radial-gradient(#222 0, #222 2px, #1a1a1a 3px, #1a1a1a 4px);
+        }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .album-art-hidden { display: none; }
+        .info { flex: 1; min-width: 0; }
+        .track-name {
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 4px;
+        }
+        .artist-name {
+            color: #888;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
+</head>
+<body>
+    {% if track.is_playing %}
+    <div class="widget">
+        <div class="vinyl playing">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-center"></div>
+        </div>
+        <div class="info">
+            <div class="track-name">{{ track.name }}</div>
+            <div class="artist-name">{{ track.artist }}</div>
+        </div>
+    </div>
+    {% else %}
+    <div class="widget">
+        <div class="vinyl">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-center"></div>
+        </div>
+        <div class="info">
+            <div class="track-name" style="color: #666;">Not playing</div>
+        </div>
+    </div>
+    {% endif %}
+    <script>setTimeout(() => location.reload(), 5000);</script>
+</body>
+</html>

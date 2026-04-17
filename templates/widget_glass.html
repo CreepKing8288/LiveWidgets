@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Spotify Widget - Glass</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: transparent; overflow: hidden; }
+        .widget {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            width: 380px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .album-art {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .album-art-placeholder {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+        .info { flex: 1; min-width: 0; }
+        .track-name {
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 2px;
+        }
+        .artist-name {
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 6px;
+        }
+        .progress-bar {
+            background: rgba(255,255,255,0.2);
+            height: 3px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: #1db954;
+            height: 100%;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    {% if track.is_playing %}
+    <div class="widget">
+        {% if track.album_art %}
+        <img src="{{ track.album_art }}" class="album-art" alt="Album Art">
+        {% else %}
+        <div class="album-art-placeholder">🎵</div>
+        {% endif %}
+        <div class="info">
+            <div class="track-name">{{ track.name }}</div>
+            <div class="artist-name">{{ track.artist }}</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ (track.progress/track.duration*100)|round }}%"></div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="widget">
+        <div class="album-art-placeholder">⏸️</div>
+        <div class="info">
+            <div class="track-name" style="color: rgba(255,255,255,0.5);">No track playing</div>
+        </div>
+    </div>
+    {% endif %}
+    <script>setTimeout(() => location.reload(), 5000);</script>
+</body>
+</html>

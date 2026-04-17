@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Spotify Widget - Gaming</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: transparent; overflow: hidden; }
+        .widget {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: linear-gradient(90deg, #0f0f23 0%, #1a1a2e 50%, #0f0f23 100%);
+            border-radius: 8px;
+            width: 380px;
+            border: 1px solid #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2), inset 0 0 20px rgba(0, 255, 136, 0.05);
+        }
+        .album-art {
+            width: 60px;
+            height: 60px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 2px solid #00ff88;
+        }
+        .album-art-placeholder {
+            width: 60px;
+            height: 60px;
+            border-radius: 6px;
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            border: 2px solid #00ff88;
+        }
+        .info { flex: 1; min-width: 0; }
+        .track-name {
+            color: #00ff88;
+            font-size: 14px;
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 2px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .artist-name {
+            color: #888;
+            font-size: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 6px;
+        }
+        .progress-container { display: flex; align-items: center; gap: 8px; }
+        .progress-bar {
+            flex: 1;
+            height: 4px;
+            background: #222;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: #00ff88;
+            height: 100%;
+            box-shadow: 0 0 10px #00ff88;
+        }
+        .status {
+            color: #00ff88;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    {% if track.is_playing %}
+    <div class="widget">
+        {% if track.album_art %}
+        <img src="{{ track.album_art }}" class="album-art" alt="Album Art">
+        {% else %}
+        <div class="album-art-placeholder">🎵</div>
+        {% endif %}
+        <div class="info">
+            <div class="status">▶ NOW PLAYING</div>
+            <div class="track-name">{{ track.name }}</div>
+            <div class="artist-name">{{ track.artist }}</div>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ (track.progress/track.duration*100)|round }}%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="widget">
+        <div class="album-art-placeholder">⏸️</div>
+        <div class="info">
+            <div class="status" style="color: #ff4444;">■ PAUSED</div>
+            <div class="track-name" style="color: #666;">No track playing</div>
+        </div>
+    </div>
+    {% endif %}
+    <script>setTimeout(() => location.reload(), 5000);</script>
+</body>
+</html>
