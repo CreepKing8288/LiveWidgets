@@ -81,7 +81,7 @@ def callback():
         scope=SCOPE
     )
     code = request.args.get('code')
-    token_info = auth_manager.get_access_token(code)
+    token_info = auth_manager.get_access_token(code, as_dict=True)
     save_token(token_info)
     return '<h1>Logged in! You can now add the widget to OBS.</h1><p>URL: http://localhost:8888/widget</p>'
 
